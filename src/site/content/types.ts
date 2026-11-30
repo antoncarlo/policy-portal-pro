@@ -201,6 +201,8 @@ export interface SiteContent {
     cookie: string;
     cookiePreferences: string;
     apiDocs: string;
+    /** Il link al sito aziendale tecnomga.com. */
+    corporate: string;
     complaintsTitle: string;
     complaints: string;
     rights: string;

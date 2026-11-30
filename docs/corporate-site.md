@@ -12,6 +12,8 @@
 | `/sitemap.xml` | Tutte le pagine con le alternative per lingua (predefinita: italiano) |
 | `/robots.txt` | Chiude il sito a tutti i motori finché `VITE_CORP_INDEXABLE` non vale `true`; poi lo apre e indica la sitemap |
 | `/llms.txt` | Il sito descritto ai motori basati su IA: chi è l'intermediario, che cosa intermedia, dove sono le pagine |
+| `/<chiave>.txt` | La chiave di IndexNow, la stessa del sito VIES (SECTION 06) |
+| `/version.json` | Identificativo e ora della build: l'invio a IndexNow aspetta che la pubblicazione sia online |
 | `/intro.js` | Lo script che decide l'apertura animata (SECTION 05) |
 | `/media/*`, `/companies/*`, `/brand/*` | Video e immagine ferma dell'apertura, immagini per i social; loghi delle società; logo Tecno MGA |
 | `/documenti/informativa-privacy.pdf` | Informativa privacy generale della società, versione novembre 2026: il testo di dicembre 2025 senza le parti che non riguardano Tecno MGA (testo in `scripts/legal/privacy-notice.mjs`, PDF con `node scripts/legal/build-privacy-notice.mjs`) |
@@ -85,6 +87,8 @@ Per rifare il video: stesso fotogramma come inizio e fine, movimento lento senza
 | Dati strutturati | Intermediario assicurativo con numero RUI, sede e recapiti; servizio; i tre passi del preventivo; briciole di pane nelle pagine interne |
 | `llms.txt`, `sitemap.xml` | Generati alla build dagli stessi contenuti delle pagine |
 | Verifica di Search Console e Bing | `VITE_CORP_GSC_VERIFICATION`, `VITE_CORP_BING_VERIFICATION` (meta tag) |
+| IndexNow | Dopo ogni push su `main` la CI aspetta che `https://tecnomga.com/version.json` sia della nuova build e invia a IndexNow (Bing, Yandex, Naver, Seznam) le pagine della sitemap cambiate negli ultimi due giorni; a mano: `node scripts/site/indexnow.mjs --origin=https://tecnomga.com --all` (o `--dry-run`). Google non usa IndexNow |
+| Collegamenti dal portale | Il piè di pagina delle pagine pubbliche di `portale.tecnomga.com`, in tutte le lingue, porta a `https://tecnomga.com/` |
 
 ## SECTION 07 — Cookie e misurazione
 

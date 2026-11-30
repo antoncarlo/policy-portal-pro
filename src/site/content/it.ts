@@ -311,6 +311,7 @@ export const it: SiteContent = {
     cookie: "Cookie",
     cookiePreferences: "Preferenze cookie",
     apiDocs: "Documentazione API",
+    corporate: "Sito di Tecno Advance MGA Broker",
     complaintsTitle: "Reclami",
     complaints: "I reclami sull'attività dell'intermediario si presentano per iscritto alla sede legale o all'indirizzo PEC. Resta la possibilità di rivolgersi all'IVASS, con le modalità indicate su ivass.it.",
     rights: "Tutti i diritti riservati.",

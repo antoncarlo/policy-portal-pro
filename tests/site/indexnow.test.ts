@@ -52,3 +52,30 @@ describe("IndexNow: telling Bing and the other engines which pages changed", () 
     expect(parseArgs(["--all", "--dry-run", "--days=7", "--after=2026-11-15T16:17:00Z", "--origin=https://example.test/"])).toEqual({ all: true, days: 7, after: "2026-11-15T16:17:00Z", dryRun: true, origin: "https://example.test" });
   });
 });
+
+describe("IndexNow for the company site tecnomga.com", () => {
+  it("publishes the same key at the root of tecnomga.com", () => {
+    const file = `sites/tecnomga/public/${INDEXNOW_KEY}.txt`;
+    expect(existsSync(file), file).toBe(true);
+    expect(readFileSync(file, "utf8")).toBe(INDEXNOW_KEY);
+  });
+
+  it("the company build writes version.json, so the script can tell when the deploy with the change is online", async () => {
+    const { versionFilePlugin } = await import("../../vite/version-file-plugin");
+    const emitted: Array<{ fileName: string; source: string }> = [];
+    const plugin = versionFilePlugin("build-123");
+    (plugin.generateBundle as unknown as (this: unknown) => void).call({ emitFile: (file: { fileName: string; source: string }) => emitted.push(file) });
+    expect(emitted).toHaveLength(1);
+    expect(emitted[0].fileName).toBe("version.json");
+    const version = JSON.parse(emitted[0].source);
+    expect(version.buildId).toBe("build-123");
+    expect(Number.isFinite(Date.parse(version.builtAt))).toBe(true);
+    for (const config of ["vite.config.ts", "vite.corp.config.ts"]) expect(readFileSync(config, "utf8"), config).toMatch(/versionFilePlugin\(/);
+  });
+
+  it("the CI notifies the changed pages of both sites after a deploy of main", () => {
+    const ci = readFileSync(".github/workflows/ci.yml", "utf8");
+    expect(ci).toMatch(/node scripts\/site\/indexnow\.mjs --days=2 --after="\$\{\{ github\.event\.head_commit\.timestamp \}\}"\n/);
+    expect(ci).toMatch(/node scripts\/site\/indexnow\.mjs --origin=https:\/\/tecnomga\.com --days=2 --after="\$\{\{ github\.event\.head_commit\.timestamp \}\}"/);
+  });
+});

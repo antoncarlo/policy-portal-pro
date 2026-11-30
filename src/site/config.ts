@@ -80,4 +80,6 @@ export const COMPANY = {
   dpoEmail: "info@tecnomga.com",
   /** L'informativa generale (clienti, rapporti contrattuali, area riservata). */
   privacyNoticeUrl: "https://tecnomga.com/documenti/informativa-privacy.pdf",
+  /** Il sito aziendale, linkato nel pie' di pagina delle pagine pubbliche. */
+  corporateSiteUrl: "https://tecnomga.com/",
 } as const;
