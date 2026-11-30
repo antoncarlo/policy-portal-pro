@@ -151,7 +151,7 @@ Tutti permanenti (308). Con `trailingSlash: true` Vercel aggiunge la barra final
 | Regole del sito | `npx vitest run tests/corp` | rotte, testata e dati strutturati, contenuti (stesse chiavi, niente prezzi né primati, frase sui soci, elenco delle società), homepage, modulo, pagine legali, file grafici, apertura animata |
 | Servizio contatti | `npx vitest run tests/server/contact-requests.test.ts` | richieste del sito aziendale, casella per sito, permesso tra siti |
 | Regole di pubblicazione | `npx vitest run tests/server/vercel-config.test.ts` | intestazioni, politica dei contenuti, cache, formato delle regole |
-| Build | `npm run build:corp && npm run test:corp-site` | pagine come HTML completo, segnali di indicizzazione coerenti, nessun guscio del portale |
+| Build | `npm run build:corp && npm run test:corp-site` | pagine come HTML completo, segnali di indicizzazione coerenti, `version.json` con l'ora della build, nessun guscio del portale |
 | Browser | `npm run test:e2e -- corp-site` | senza JavaScript, telefono e tablet, menu, lingue, banner dei cookie, homepage, modulo di preventivo, pagine legali, apertura animata e video (server di sviluppo sulla porta 5301) |
 
 Misura in locale del 16/11/2026 con Lighthouse 12 sulla build servita compressa: prestazioni 94-95 su telefono simulato e 100 su PC, accessibilità 100, buone pratiche 100. Il punteggio SEO della build di prova è basso per scelta: la pagina dichiara di non voler essere indicizzata.

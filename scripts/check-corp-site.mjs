@@ -24,7 +24,17 @@ else {
     }
   }
   // I file accanto alle pagine, e la coerenza dei segnali di indicizzazione tra loro.
-  for (const name of ["sitemap.xml", "robots.txt", "llms.txt"]) if (!existsSync(join(DIST, name))) problems.push(`manca ${name}`);
+  for (const name of ["sitemap.xml", "robots.txt", "llms.txt", "version.json"]) if (!existsSync(join(DIST, name))) problems.push(`manca ${name}`);
+  // version.json: l'invio a IndexNow (scripts/site/indexnow.mjs) aspetta che online ci sia la build con la modifica.
+  if (existsSync(join(DIST, "version.json"))) {
+    let builtAt = Number.NaN;
+    try {
+      builtAt = Date.parse(JSON.parse(readFileSync(join(DIST, "version.json"), "utf8")).builtAt);
+    } catch {
+      // resta NaN: il problema si segnala sotto
+    }
+    if (!Number.isFinite(builtAt)) problems.push("version.json non indica l'ora della build (builtAt)");
+  }
   if (existsSync(join(DIST, "robots.txt")) && existsSync(join(DIST, "index.html"))) {
     const robots = readFileSync(join(DIST, "robots.txt"), "utf8");
     const home = readFileSync(join(DIST, "index.html"), "utf8");
@@ -38,7 +48,7 @@ else {
     for (const path of REQUIRED) if (!locs.includes(path)) problems.push(`la sitemap non elenca ${path}`);
     for (const path of locs) if (!existsSync(join(DIST, path, "index.html"))) problems.push(`la sitemap elenca ${path}, che non esiste`);
   }
-  for (const stray of ["app.html", "version.json"]) if (existsSync(join(DIST, stray))) problems.push(`${stray} appartiene al portale, non al sito aziendale`);
+  if (existsSync(join(DIST, "app.html"))) problems.push("app.html appartiene al portale, non al sito aziendale");
 }
 if (problems.length) {
   console.error(`Sito aziendale: ${problems.length} problemi\n- ${problems.join("\n- ")}`);
