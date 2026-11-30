@@ -28,6 +28,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { formatDate, useMessages } from "@/i18n";
 import { practicesMessages } from "@/i18n/messages/practices";
 import { PRACTICE_STATUSES, PRACTICE_TYPES, practiceStatusLabel, practiceTypeLabel } from "@/i18n/messages/domain";
+import { collaboratorsForFilter } from "@/lib/practiceFilterUsers";
 
 export interface PracticeFilters {
   practiceType: string;
@@ -95,17 +96,9 @@ export const PracticesFilters = ({
   };
 
   const loadCollaborators = async (agentId: string) => {
-    const { data, error } = await supabase
-      .from("user_roles")
-      .select("user_id, profiles(id, full_name, email)")
-      .eq("parent_agent_id", agentId);
-
-    if (!error && data) {
-      const collaborators = data
-        .filter((r) => r.profiles)
-        .map((r) => r.profiles as unknown as User);
-      setUsers(collaborators);
-    }
+    // La gerarchia dalla funzione del database (agente: se stesso e i suoi collaboratori diretti).
+    const { data, error } = await supabase.rpc("get_hierarchical_user_ids", { requesting_user_id: agentId });
+    if (!error) setUsers(collaboratorsForFilter(data, agentId));
   };
 
   const updateFilter = <K extends keyof PracticeFilters>(key: K, value: PracticeFilters[K]) => {

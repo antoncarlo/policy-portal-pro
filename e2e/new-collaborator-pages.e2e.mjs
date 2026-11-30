@@ -1,4 +1,5 @@
-// Un collaboratore appena creato apre ogni pagina riservata del portale senza che cada («Something went wrong»).
+// Un collaboratore appena creato apre ogni pagina riservata del portale senza che cada («Something went wrong»)
+// e senza richieste che il server rifiuta.
 // Caso reale del 30/11/2026: collaboratore (ruolo agente, senza responsabile) con prodotti VIES e fideiussioni, lingua
 // inglese, nessuna pratica; «Carica pratica» cadeva perche' il tipo "vies" non e' tra quelli del modulo. Le risposte
 // delle funzioni del database sono quelle reali del server per un collaboratore senza pratiche.
@@ -51,6 +52,8 @@ const ROUTES = [
 // E2E_CHROMIUM: percorso di un Chromium gia' installato, se quello di Playwright non c'e'.
 const browser = await chromium.launch(process.env.E2E_CHROMIUM ? { executablePath: process.env.E2E_CHROMIUM } : {});
 const crashes = [];
+// Richieste che il server rifiuta (400): user_roles non ha una relazione con profiles. Nessuna pagina deve farle.
+const rejected = [];
 for (const [name, path, signedIn] of ROUTES) {
   if (!signedIn) continue;
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, locale: "en-GB" });
@@ -74,7 +77,10 @@ for (const [name, path, signedIn] of ROUTES) {
     if (p.startsWith("/storage/")) return json({ error: "not found" }, 400);
     if (!p.startsWith("/rest/v1/")) return json({});
     const table = p.replace("/rest/v1/", "");
-    if (table === "user_roles" && (url.searchParams.get("select") || "").includes("profiles(")) return json({ code: "PGRST200", message: "Could not find a relationship between 'user_roles' and 'profiles'" }, 400);
+    if (table === "user_roles" && (url.searchParams.get("select") || "").includes("profiles(")) {
+      rejected.push(`${name}: ${url.search}`);
+      return json({ code: "PGRST200", message: "Could not find a relationship between 'user_roles' and 'profiles'" }, 400);
+    }
     if (method !== "GET" && method !== "HEAD") return json([]);
     const wantsObject = (req.headers()["accept"] || "").includes("vnd.pgrst.object");
     let rows = [...(TABLES[table] ?? [])];
@@ -102,4 +108,5 @@ for (const [name, path, signedIn] of ROUTES) {
 }
 await browser.close();
 console.log(`\npagine rotte: ${crashes.length ? crashes.join(", ") : "nessuna"}`);
-if (crashes.length) process.exit(1);
+if (rejected.length) console.log(`richieste rifiutate dal server: ${rejected.join(" | ")}`);
+if (crashes.length || rejected.length) process.exit(1);
