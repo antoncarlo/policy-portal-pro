@@ -12,6 +12,8 @@
 | `/sitemap.xml` | Tutte le pagine con le alternative per lingua (predefinita: italiano) |
 | `/robots.txt` | Chiude il sito a tutti i motori finché `VITE_CORP_INDEXABLE` non vale `true`; poi lo apre e indica la sitemap |
 | `/llms.txt` | Il sito descritto ai motori basati su IA: chi è l'intermediario, che cosa intermedia, dove sono le pagine |
+| `/<chiave>.txt` | La chiave di IndexNow, la stessa del sito VIES (SECTION 06) |
+| `/version.json` | Identificativo e ora della build: l'invio a IndexNow aspetta che la pubblicazione sia online |
 | `/intro.js` | Lo script che decide l'apertura animata (SECTION 05) |
 | `/media/*`, `/companies/*`, `/brand/*` | Video e immagine ferma dell'apertura, immagini per i social; loghi delle società; logo Tecno MGA |
 | `/documenti/informativa-privacy.pdf` | Informativa privacy generale della società, versione novembre 2026: il testo di dicembre 2025 senza le parti che non riguardano Tecno MGA (testo in `scripts/legal/privacy-notice.mjs`, PDF con `node scripts/legal/build-privacy-notice.mjs`) |
@@ -85,6 +87,8 @@ Per rifare il video: stesso fotogramma come inizio e fine, movimento lento senza
 | Dati strutturati | Intermediario assicurativo con numero RUI, sede e recapiti; servizio; i tre passi del preventivo; briciole di pane nelle pagine interne |
 | `llms.txt`, `sitemap.xml` | Generati alla build dagli stessi contenuti delle pagine |
 | Verifica di Search Console e Bing | `VITE_CORP_GSC_VERIFICATION`, `VITE_CORP_BING_VERIFICATION` (meta tag) |
+| IndexNow | Dopo ogni push su `main` la CI aspetta che `https://tecnomga.com/version.json` sia della nuova build e invia a IndexNow (Bing, Yandex, Naver, Seznam) le pagine della sitemap cambiate negli ultimi due giorni; a mano: `node scripts/site/indexnow.mjs --origin=https://tecnomga.com --all` (o `--dry-run`). Google non usa IndexNow |
+| Collegamenti dal portale | Il piè di pagina delle pagine pubbliche di `portale.tecnomga.com`, in tutte le lingue, porta a `https://tecnomga.com/` |
 
 ## SECTION 07 — Cookie e misurazione
 
@@ -147,7 +151,7 @@ Tutti permanenti (308). Con `trailingSlash: true` Vercel aggiunge la barra final
 | Regole del sito | `npx vitest run tests/corp` | rotte, testata e dati strutturati, contenuti (stesse chiavi, niente prezzi né primati, frase sui soci, elenco delle società), homepage, modulo, pagine legali, file grafici, apertura animata |
 | Servizio contatti | `npx vitest run tests/server/contact-requests.test.ts` | richieste del sito aziendale, casella per sito, permesso tra siti |
 | Regole di pubblicazione | `npx vitest run tests/server/vercel-config.test.ts` | intestazioni, politica dei contenuti, cache, formato delle regole |
-| Build | `npm run build:corp && npm run test:corp-site` | pagine come HTML completo, segnali di indicizzazione coerenti, nessun guscio del portale |
+| Build | `npm run build:corp && npm run test:corp-site` | pagine come HTML completo, segnali di indicizzazione coerenti, `version.json` con l'ora della build, nessun guscio del portale |
 | Browser | `npm run test:e2e -- corp-site` | senza JavaScript, telefono e tablet, menu, lingue, banner dei cookie, homepage, modulo di preventivo, pagine legali, apertura animata e video (server di sviluppo sulla porta 5301) |
 
 Misura in locale del 16/11/2026 con Lighthouse 12 sulla build servita compressa: prestazioni 94-95 su telefono simulato e 100 su PC, accessibilità 100, buone pratiche 100. Il punteggio SEO della build di prova è basso per scelta: la pagina dichiara di non voler essere indicizzata.

@@ -310,6 +310,7 @@ export const en: SiteContent = {
     cookie: "Cookies",
     cookiePreferences: "Cookie preferences",
     apiDocs: "API documentation",
+    corporate: "Tecno Advance MGA Broker website",
     complaintsTitle: "Complaints",
     complaints: "Complaints about the intermediary's conduct are made in writing to the registered office or to the certified email address. You may also turn to IVASS, as explained on ivass.it.",
     rights: "All rights reserved.",

@@ -1,5 +1,5 @@
-// Pie' di pagina: chi e' l'intermediario (ragione sociale, RUI, P.IVA, sedi, recapiti), le pagine legali, i reclami
-// e l'avvertenza sulla pubblicita' dei prodotti assicurativi.
+// Pie' di pagina: chi e' l'intermediario (ragione sociale, RUI, P.IVA, sedi, recapiti), il sito aziendale, le pagine
+// legali, i reclami e l'avvertenza sulla pubblicita' dei prodotti assicurativi.
 import { API_DOCS_PATH, COMPANY, PORTAL_LOGIN_PATH, RUI_CHECK_URL } from "../config";
 import { sectionHref } from "../links";
 import { pathOf } from "../routes";
@@ -30,6 +30,9 @@ export const Footer = ({ page, content }: PageProps) => {
                   <a href={pathOf(id, page.lang)}>{content.meta[id].label}</a>
                 </li>
               ))}
+              <li>
+                <a href={COMPANY.corporateSiteUrl}>{footer.corporate}</a>
+              </li>
             </ul>
           </nav>
           <div className="footer__col">

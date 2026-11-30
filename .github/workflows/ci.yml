@@ -87,3 +87,5 @@ jobs:
           node-version: 22
       - name: Notify IndexNow of the pages that changed
         run: node scripts/site/indexnow.mjs --days=2 --after="${{ github.event.head_commit.timestamp }}"
+      - name: Notify IndexNow of the pages that changed on the company site
+        run: node scripts/site/indexnow.mjs --origin=https://tecnomga.com --days=2 --after="${{ github.event.head_commit.timestamp }}"

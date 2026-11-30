@@ -309,6 +309,7 @@ export const zh: SiteContent = {
     cookie: "Cookie政策",
     cookiePreferences: "Cookie设置",
     apiDocs: "API文档",
+    corporate: "Tecno Advance MGA Broker 公司网站",
     complaintsTitle: "投诉",
     complaints: "对中介机构业务的投诉，请以书面形式寄送至注册地址或认证电子邮箱。您也可以按照 ivass.it 上说明的方式向IVASS投诉。",
     rights: "保留所有权利。",
