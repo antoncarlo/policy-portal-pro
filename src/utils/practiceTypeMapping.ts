@@ -57,3 +57,19 @@ export function mapEnumToPracticeType(enumValue: string): string {
   
   return reverseMapping[enumValue] || enumValue;
 }
+
+/** Il tipo del modulo «Carica pratica» per ciascun valore del database (per la RC: "RC"). */
+const UPLOAD_TYPE_BY_ENUM: Record<string, string> = Object.entries(PRACTICE_TYPE_MAPPING).reduce(
+  (acc, [uiValue, enumValue]) => (enumValue in acc ? acc : { ...acc, [enumValue]: uiValue }),
+  {} as Record<string, string>,
+);
+
+/**
+ * I prodotti abilitati di un utente (valori del database) che si caricano da «Carica pratica», nel formato del
+ * modulo, nell'ordine dato e senza doppioni. Restano fuori i tipi che il modulo non gestisce: le pratiche VIES
+ * arrivano dalla pagina VIES (Excel e ZIP) e, prima, un collaboratore con VIES tra i prodotti vedeva cadere la pagina.
+ */
+export function uploadPracticeTypes(permissionValues: string[]): string[] {
+  const types = permissionValues.map((value) => UPLOAD_TYPE_BY_ENUM[value]).filter((type): type is string => Boolean(type));
+  return [...new Set(types)];
+}

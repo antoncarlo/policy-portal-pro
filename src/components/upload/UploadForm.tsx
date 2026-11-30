@@ -17,7 +17,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { useNavigate } from "react-router-dom";
 import { PetInsuranceCalculator } from "@/components/pet/PetInsuranceCalculator";
 import { DynamicPolicyFields } from "@/components/upload/DynamicPolicyFields";
-import { mapPracticeTypeToEnum } from "@/utils/practiceTypeMapping";
+import { mapPracticeTypeToEnum, uploadPracticeTypes } from "@/utils/practiceTypeMapping";
 import { requestNotificationFlush } from "@/lib/portalActions";
 import { DocumentUploadSection } from "@/components/upload/DocumentUploadSection";
 import { requiredDocumentsConfig } from "@/config/requiredDocuments";
@@ -130,27 +130,8 @@ export const UploadForm = () => {
           .select("practice_type")
           .eq("user_id", session.user.id);
 
-        if (permissions && permissions.length > 0) {
-          // Map enum values back to Title Case for UI
-          const typeMapping: Record<string, string> = {
-            "fidejussioni": "Fidejussioni",
-            "car": "Car",
-            "postuma_decennale": "Postuma Decennale",
-            "all_risk": "All Risk",
-            "responsabilita_civile": "RC",
-            "pet": "Pet",
-            "fotovoltaico": "Fotovoltaico",
-            "catastrofali": "Catastrofali",
-            "azienda": "Azienda",
-            "casa": "Casa",
-            "risparmio": "Risparmio",
-            "salute": "Salute",
-          };
-          const allowed = permissions.map(p => typeMapping[p.practice_type] || p.practice_type);
-          setAllowedPracticeTypes(allowed);
-        } else {
-          setAllowedPracticeTypes([]);
-        }
+        // Solo i prodotti che si caricano da qui: le pratiche VIES arrivano dalla pagina VIES.
+        setAllowedPracticeTypes(uploadPracticeTypes((permissions ?? []).map((p) => p.practice_type)));
       }
     } catch (error) {
       console.error("Error loading user data:", error);
