@@ -42,12 +42,12 @@ describe("pagine legali del sito aziendale", () => {
     }
   });
 
-  it("non nominano Helpet, le VIES ne' la vecchia sede", () => {
+  it("non nominano Helpet, le VIES ne' le vecchie sedi", () => {
     for (const env of [plain, measured]) {
       for (const lang of CORP.langs) {
         for (const id of ["privacy", "cookie"] as const) {
           const body = text(page(id, lang, env));
-          for (const word of ["Helpet", "helpet", "VIES", "Parioli", "Markel", "portale.tecnomga.com"]) expect(body, `${lang} ${id}: ${word}`).not.toContain(word);
+          for (const word of ["Helpet", "helpet", "VIES", "Via Po", "Mercati", "Markel", "portale.tecnomga.com"]) expect(body, `${lang} ${id}: ${word}`).not.toContain(word);
         }
       }
     }
@@ -55,11 +55,11 @@ describe("pagine legali del sito aziendale", () => {
 });
 
 describe("informativa sulla privacy", () => {
-  it("dice chi e' il titolare, con sede legale, partita IVA e numero di iscrizione al RUI", () => {
+  it("dice chi e' il titolare, con la sede legale e operativa, partita IVA e numero di iscrizione al RUI", () => {
     for (const lang of CORP.langs) {
       const body = text(page("privacy", lang));
       expect(body, lang).toContain(COMPANY.name);
-      expect(body, lang).toContain("Via Po, 102 - 00198 Roma");
+      expect(body, lang).toContain("Viale Parioli, 74 - 00197 Roma");
       expect(body, lang).toContain(COMPANY.vat);
       expect(body, lang).toContain(COMPANY.rui);
     }

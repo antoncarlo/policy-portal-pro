@@ -111,7 +111,7 @@ describe("structured data", () => {
     expect(org.email).toBe("vies@tecnomga.com");
     expect(org.vatID).toBe("IT17460381001");
     expect(org.identifier).toMatchObject({ "@type": "PropertyValue", propertyID: "RUI", value: "B000746484" });
-    expect(org.address).toMatchObject({ "@type": "PostalAddress", streetAddress: "Via Po, 102", postalCode: "00198", addressLocality: "Roma", addressCountry: "IT" });
+    expect(org.address).toMatchObject({ "@type": "PostalAddress", streetAddress: "Viale Parioli, 74", postalCode: "00197", addressLocality: "Roma", addressCountry: "IT" });
   });
 
   it("describes the service in the language of the page", () => {

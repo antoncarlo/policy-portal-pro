@@ -55,8 +55,7 @@ ${intermediary("A) Intermediario che entra in contatto con il contraente", [
     ["Numero e data di iscrizione RUI (sezione)", `Sezione B – n. ${CO.rui} del 29/02/2024`],
     ["Veste in cui opera", "Broker (mediatore di assicurazione) iscritto nella Sezione B del RUI: agisce su incarico del cliente, senza poteri di rappresentanza delle imprese di assicurazione"],
     ["Responsabile dell’attività di distribuzione", "Barbara Santoro – RUI n. B000614489"],
-    ["Sede legale", CO.legal],
-    ["Sede operativa", CO.office],
+    ["Sede legale e operativa", CO.legal],
     ["Recapito telefonico", CO.tel],
     ["Indirizzo internet", CO.web],
     ["Posta elettronica", "info@tecnomga.com"],
@@ -231,7 +230,7 @@ ${sign("Firma del contraente")}
 <h1>Informativa sul trattamento dei dati personali</h1>
 <p class="sub">Artt. 13-14 Regolamento UE 2016/679 – “GDPR”; D.Lgs. 196/2003; Regolamento IVASS n. 40/2018</p>
 <h3>1. Titolare del trattamento</h3>
-${T ? `<p>Titolare del trattamento è ${CO.name}, con sede legale in ${CO.legal}, iscritta al RUI dell’IVASS, Sezione B, n. ${CO.rui} (di seguito “il Titolare”). Contatti: e-mail info@tecnomga.com, PEC ${CO.pec}, telefono ${CO.tel}.</p>` : `<p>Titolare del trattamento è ${I4V.name}, con sede in ${I4V.legal}, iscritta al RUI dell’IVASS, Sezione E, n. ${I4V.rui} (di seguito “il Titolare”). Contatti: e-mail ${I4V.email}, PEC ${I4V.pec}, telefono ${I4V.tel}.</p>`}
+${T ? `<p>Titolare del trattamento è ${CO.name}, con sede legale e operativa in ${CO.legal}, iscritta al RUI dell’IVASS, Sezione B, n. ${CO.rui} (di seguito “il Titolare”). Contatti: e-mail info@tecnomga.com, PEC ${CO.pec}, telefono ${CO.tel}.</p>` : `<p>Titolare del trattamento è ${I4V.name}, con sede in ${I4V.legal}, iscritta al RUI dell’IVASS, Sezione E, n. ${I4V.rui} (di seguito “il Titolare”). Contatti: e-mail ${I4V.email}, PEC ${I4V.pec}, telefono ${I4V.tel}.</p>`}
 <p>Se il contraente è una persona giuridica, la presente informativa riguarda i dati delle persone fisiche che agiscono per suo conto (legale rappresentante, titolare effettivo, referenti).</p>
 <h3>2. Finalità del trattamento</h3>
 <ul>

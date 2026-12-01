@@ -106,8 +106,7 @@ ${guides}
 - Email: ${COMPANY.email}
 - Phone: ${COMPANY.phoneE164}
 - Certified email (PEC): ${COMPANY.pec}
-- Registered office: ${COMPANY.legalSeat.street}, ${COMPANY.legalSeat.postalCode} ${COMPANY.legalSeat.city}, Italy
-- Operating office: ${COMPANY.office.street}, ${COMPANY.office.postalCode} ${COMPANY.office.city}, Italy
+- Registered and operating office: ${COMPANY.legalSeat.street}, ${COMPANY.legalSeat.postalCode} ${COMPANY.legalSeat.city}, Italy
 - VAT number: IT${COMPANY.vat}
 `;
 };

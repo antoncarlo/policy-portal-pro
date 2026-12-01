@@ -110,8 +110,7 @@ export const renderExtraFiles = (env: CorpEnv): Array<{ file: string; content: s
         facts: [
           `Registro Unico degli Intermediari assicurativi (IVASS), sezione B: ${COMPANY.rui}`,
           `Partita IVA: ${COMPANY.vat}`,
-          `Sede legale: ${seat(COMPANY.legalSeat)}`,
-          `Sede operativa: ${seat(COMPANY.office)}`,
+          `Sede legale e operativa: ${seat(COMPANY.legalSeat)}`,
           `Email: ${COMPANY.email} · Telefono: ${COMPANY.phone} · PEC: ${COMPANY.pec}`,
         ],
         sections: CORP.langs.map((lang) => ({

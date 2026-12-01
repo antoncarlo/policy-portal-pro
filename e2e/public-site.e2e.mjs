@@ -45,7 +45,7 @@ for (const [path, lang, h1] of [["/", "it", "Fideiussione VIES per soggetti non 
   const hidden = await page.evaluate(() => [...document.querySelectorAll("[data-reveal]")].filter((element) => getComputedStyle(element).opacity !== "1").length);
   check(`${path} senza JS: nessun contenuto resta nascosto in attesa di un'animazione`, hidden === 0, String(hidden));
   const text = (await page.locator("body").innerText()).replace(/\s+/g, " ");
-  check(`${path} senza JS: recapiti e dati dell'intermediario nel testo`, ["vies@tecnomga.com", "06.97638088", "tecnoadvancemgabroker@legalmail.it", "B000746484", "17460381001", "Via Po, 102"].every((fact) => text.includes(fact)));
+  check(`${path} senza JS: recapiti e dati dell'intermediario nel testo`, ["vies@tecnomga.com", "06.97638088", "tecnoadvancemgabroker@legalmail.it", "B000746484", "17460381001", "Viale Parioli, 74"].every((fact) => text.includes(fact)));
   check(`${path} senza JS: il modulo indica l'indirizzo email come alternativa`, (await page.locator("form[data-contact-form] noscript").count()) === 1 && /vies@tecnomga\.com/.test(await page.locator("form[data-contact-form]").innerText()));
   check(`${path} senza JS: il banner dei cookie non compare (nessuno script, nessuna scelta da fare)`, !(await page.locator("[data-cookie-banner]").isVisible()));
   check(`${path} senza JS: la prima domanda è aperta, le altre restano nell'HTML`, (await page.locator(".faq__item[open]").count()) === 1 && (await page.locator(".faq__item").count()) >= 8);

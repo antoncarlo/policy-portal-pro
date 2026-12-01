@@ -99,8 +99,8 @@ describe("dati strutturati", () => {
       expect(agency!.email).toBe("info@tecnomga.com");
       expect(agency!.vatID).toBe("IT17460381001");
       expect((agency!.identifier as { value: string }).value).toBe("B000746484");
-      expect((agency!.address as { streetAddress: string }).streetAddress).toBe("Via Po, 102");
-      expect(JSON.stringify(agency)).not.toMatch(/Parioli|helpet|vies@/i);
+      expect((agency!.address as { streetAddress: string }).streetAddress).toBe("Viale Parioli, 74");
+      expect(JSON.stringify(agency)).not.toMatch(/helpet|vies@|Via Po\b|Mercati/i);
     }
   });
 

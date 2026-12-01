@@ -16,12 +16,13 @@ describe("informativa privacy generale (PDF del sito aziendale)", () => {
     }
   });
 
-  it("indica il titolare con sede e partita IVA, e info@tecnomga.com come unico recapito, anche per il DPO", () => {
-    expect(text).toContain("Tecno Advance MGA Broker Srl, con sede legale in Via Po 102, 00198 Roma");
+  it("indica il titolare con la sede e la partita IVA, e info@tecnomga.com come unico recapito, anche per il DPO", () => {
+    expect(text).toContain("Tecno Advance MGA Broker Srl, con sede legale e operativa in Viale Parioli 74, 00197 Roma");
     expect(text).toContain("P. IVA 17460381001");
     expect(text.match(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g)?.every((address) => address === "info@tecnomga.com")).toBe(true);
     expect(text).toMatch(/Responsabile della Protezione dei Dati[\s\S]*info@tecnomga\.com/);
-    expect(text).not.toMatch(/00197 Roma \(RM\)/);
+    // Una sola sede dall'1/12/2026: Viale Parioli 74, 00197 Roma.
+    expect(text).not.toMatch(/Via Po\b|Mercati|00198/);
     expect(text).toContain("tecnomga.com");
   });
 

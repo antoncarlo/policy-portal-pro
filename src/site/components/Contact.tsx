@@ -1,6 +1,6 @@
 // Contatti: il modulo in vetro e i recapiti. Il modulo si invia dal browser (src/site/client/contact.ts); senza
 // JavaScript resta l'indirizzo email, scritto in chiaro.
-import { ArrowRight, Building2, Lock, Mail, MapPin, Phone } from "lucide-react";
+import { ArrowRight, Building2, Lock, Mail, Phone } from "lucide-react";
 import { COMPANY } from "../config";
 import { CONTACT_ROLES } from "../content/types";
 import { pathOf } from "../routes";
@@ -139,15 +139,6 @@ export const Contact = ({ page, content }: PageProps) => {
                 <div>
                   <span className="details__label">{details.legalSeat}</span>
                   <span>{seat(COMPANY.legalSeat)}</span>
-                </div>
-              </li>
-              <li>
-                <span className="icon-badge icon-badge--bronze">
-                  <MapPin size={18} strokeWidth={1.6} aria-hidden="true" />
-                </span>
-                <div>
-                  <span className="details__label">{details.office}</span>
-                  <span>{seat(COMPANY.office)}</span>
                 </div>
               </li>
             </ul>

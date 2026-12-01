@@ -283,8 +283,7 @@ export const it: SiteContent = {
       email: "Email",
       phone: "Telefono",
       pec: "PEC",
-      legalSeat: "Sede legale",
-      office: "Sede operativa",
+      legalSeat: "Sede legale e operativa",
     },
   },
   blog: {
@@ -324,7 +323,7 @@ export const it: SiteContent = {
         {
           title: "Chi tratta i tuoi dati",
           paragraphs: [
-            "Il titolare del trattamento è Tecno Advance MGA Broker Srl, con sede legale in Via Po, 102 - 00198 Roma, P.IVA 17460381001, intermediario assicurativo iscritto al Registro Unico degli Intermediari con il n. B000746484.",
+            "Il titolare del trattamento è Tecno Advance MGA Broker Srl, con sede legale e operativa in Viale Parioli, 74 - 00197 Roma, P.IVA 17460381001, intermediario assicurativo iscritto al Registro Unico degli Intermediari con il n. B000746484.",
             "Per qualsiasi domanda sui tuoi dati puoi scrivere al responsabile della protezione dei dati (DPO), info@tecnomga.com, o alla sede legale.",
             "Questa informativa riguarda la parte pubblica del sito portale.tecnomga.com e il suo modulo di contatto. Per i rapporti contrattuali e per l'area riservata vale l'{notice}.",
           ],

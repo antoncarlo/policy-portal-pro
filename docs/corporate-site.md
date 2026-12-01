@@ -50,7 +50,7 @@ Il sito aziendale riusa per importazione i moduli del portale che non dipendono 
 | La frase sui soci fondatori | `home.founders.text` | È il testo approvato dal titolare: si pubblica senza varianti |
 | Un prodotto | `src/corp/products.ts` (identificativo), `content/*.ts` (nome e riga), `api/_lib/contact-requests.ts` (`CONTACT_PRODUCTS` ed etichetta), vincolo `contact_requests_product_check` con una migrazione, `src/i18n/messages/contactRequests.ts` | Le prove tengono allineati sito, modulo e server |
 | Una società con cui lavoriamo | `home.companies.names` nelle due lingue, `COMPANY_LOGOS` in `src/corp/media.ts`, file in `sites/tecnomga/public/companies/` | Il file è il doppio della misura mostrata. I loghi non si alterano: solo ritaglio dei margini e riduzione, su fondo bianco. Markel compare solo qui, mai accanto alle VIES |
-| I dati societari | `COMPANY` in `src/corp/config.ts` | Sede legale Via Po 102, sede operativa Via Michele Mercati 18, reclami a `info@tecnomga.com` |
+| I dati societari | `COMPANY` in `src/corp/config.ts` | Unica sede, legale e operativa: Viale Parioli 74, 00197 Roma (dall'1/12/2026); reclami a `info@tecnomga.com` |
 
 ## SECTION 04 — Modulo di preventivo
 

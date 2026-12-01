@@ -169,7 +169,6 @@ export interface SiteContent {
       phone: string;
       pec: string;
       legalSeat: string;
-      office: string;
     };
   };
   /** Le scritte delle pagine del blog; i testi degli articoli stanno in src/site/blog. */

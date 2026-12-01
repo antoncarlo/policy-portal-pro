@@ -77,9 +77,6 @@ export const Footer = ({ page, content }: PageProps) => {
               <li>
                 {contact.details.legalSeat}: {seat(COMPANY.legalSeat)}
               </li>
-              <li>
-                {contact.details.office}: {seat(COMPANY.office)}
-              </li>
             </ul>
           </address>
         </div>

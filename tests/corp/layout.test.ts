@@ -15,7 +15,7 @@ describe("pie' di pagina: i dati dell'intermediario", () => {
   it("in ogni pagina e lingua ci sono denominazione, RUI, partita IVA, sedi e recapiti", () => {
     for (const page of pages) {
       const foot = text(footer(page.html));
-      for (const value of [COMPANY.name, "B000746484", "17460381001", "Via Po, 102 - 00198 Roma", "Via Michele Mercati, 18 - 00197 Roma", "tecnoadvancemgabroker@legalmail.it", "info@tecnomga.com", "06.97638088"]) {
+      for (const value of [COMPANY.name, "B000746484", "17460381001", "Viale Parioli, 74 - 00197 Roma", "tecnoadvancemgabroker@legalmail.it", "info@tecnomga.com", "06.97638088"]) {
         expect(foot, `${page.path}: ${value}`).toContain(value);
       }
     }
@@ -41,7 +41,7 @@ describe("pie' di pagina: i dati dell'intermediario", () => {
   });
 
   it("non porta con se' nulla del vecchio sito", () => {
-    for (const page of pages) expect(page.html, page.path).not.toMatch(/parioli|example\.com|tecnoinsurance|manusvm|officinawebdesi|vies@tecnomga|helpetapp/i);
+    for (const page of pages) expect(page.html, page.path).not.toMatch(/example\.com|tecnoinsurance|manusvm|officinawebdesi|vies@tecnomga|helpetapp|Via Po\b|Mercati/i);
   });
 
   it("Helpet non compare nei dati dell'intermediario, nei reclami ne' nelle pagine legali", () => {

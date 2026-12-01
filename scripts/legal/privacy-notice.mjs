@@ -12,7 +12,8 @@
 // - il nome del DPO e le caselle privacy@ e dpo@: unico recapito info@tecnomga.com;
 // - "Privacy Shield", annullato dalla Corte di giustizia UE il 16/07/2020 (causa C-311/18): ora Data Privacy
 //   Framework UE-USA, come nelle pagine Privacy dei siti;
-// - il CAP della sede legale nel punto 8 (00197 invece di 00198) e i rimandi a punti che non esistevano.
+// - la sede: dall'1/12/2026 una sola, legale e operativa, in Viale Parioli 74, 00197 Roma (decisione del titolare);
+// - i rimandi a punti che non esistevano.
 // Il resto del testo e' quello della versione di dicembre 2025.
 
 import { dirname, resolve } from "node:path";
@@ -31,8 +32,8 @@ export const COMPANY = {
   name: "Tecno Advance MGA Broker Srl",
   rui: "B000746484",
   vat: "17460381001",
-  legal: "Via Po, 102 - 00198 Roma",
-  office: "Via Michele Mercati, 18 - 00197 Roma",
+  /** Unica sede, legale e operativa (1/12/2026). */
+  seat: "Viale Parioli, 74 - 00197 Roma",
   tel: "06.97638088",
   email: "info@tecnomga.com",
   pec: "tecnoadvancemgabroker@legalmail.it",
@@ -48,7 +49,7 @@ const CONTROLLER = "Titolare del Trattamento";
 export const NOTICE = [
   { title: "INFORMATIVA PER IL TRATTAMENTO DEI DATI PERSONALI EX ART. 13 GDPR 2016/679" },
   {
-    p: "Tecno Advance MGA Broker Srl, con sede legale in Via Po 102, 00198 Roma (Italy), con P. IVA 17460381001, in qualità di titolare del trattamento dei dati (in seguito “Titolare”), fornisce qui di seguito l'informativa privacy ai sensi dell'art. 13 del Regolamento UE 2016/679 del 27 aprile 2016 (di seguito, “Regolamento” o GDPR) e La informa che i Suoi dati saranno trattati con le modalità e per le finalità di seguito descritte.",
+    p: "Tecno Advance MGA Broker Srl, con sede legale e operativa in Viale Parioli 74, 00197 Roma (Italy), con P. IVA 17460381001, in qualità di titolare del trattamento dei dati (in seguito “Titolare”), fornisce qui di seguito l'informativa privacy ai sensi dell'art. 13 del Regolamento UE 2016/679 del 27 aprile 2016 (di seguito, “Regolamento” o GDPR) e La informa che i Suoi dati saranno trattati con le modalità e per le finalità di seguito descritte.",
   },
   { h: "1. Oggetto del trattamento" },
   {
@@ -140,7 +141,7 @@ export const NOTICE = [
   { p: `Il ${CONTROLLER} può essere contattato tramite i seguenti canali:` },
   {
     ul: [
-      "scrivendo all'ufficio Privacy della società Tecno Advance MGA Broker Srl, Via Po 102, 00198 Roma (RM);",
+      "scrivendo all'ufficio Privacy della società Tecno Advance MGA Broker Srl, Viale Parioli 74, 00197 Roma (RM);",
       "inviando una e-mail alla casella di posta elettronica info@tecnomga.com alla cortese attenzione dell'Ufficio Privacy.",
     ],
   },

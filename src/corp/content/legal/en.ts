@@ -11,7 +11,7 @@ export const legalEn = (measurement: boolean): CorpLegal => ({
       {
         title: "Who processes your data",
         paragraphs: [
-          "The data controller is Tecno Advance MGA Broker Srl, registered office at Via Po, 102 - 00198 Roma, Italy, VAT no. 17460381001, an insurance intermediary entered in the Italian Single Register of Insurance Intermediaries under no. B000746484.",
+          "The data controller is Tecno Advance MGA Broker Srl, registered and operating office at Viale Parioli, 74 - 00197 Roma, Italy, VAT no. 17460381001, an insurance intermediary entered in the Italian Single Register of Insurance Intermediaries under no. B000746484.",
           "For any question about your data you can write to the data protection officer (DPO), info@tecnomga.com, or to the registered office.",
           "This notice covers the site tecnomga.com and its quotation form. Contractual relationships are covered by the {notice}.",
         ],

@@ -207,7 +207,7 @@ describe("signing prefill", () => {
   it("the MUP names the intermediary as in the RUI: Italy4VAT S.r.l., section E, its manager and the broker it works for", async () => {
     const { buildMup } = await import("../../scripts/signing-templates/mup-body.mjs");
     const html: string = buildMup({
-      CO: { name: "Tecno Advance MGA Broker Srl", rui: "B000746484", legal: "Via Po, 102 - 00198 Roma", tel: "", pec: "", web: "" },
+      CO: { name: "Tecno Advance MGA Broker Srl", rui: "B000746484", legal: "Viale Parioli, 74 - 00197 Roma", tel: "", pec: "", web: "" },
       f: (label: string) => label, row: (...cells: string[]) => cells.join(""), cb: (item: unknown) => String(item), on: (text: string) => ({ on: true, text }),
       opts: () => "", sign: () => "", placeDate: "", inl: (key: string) => `{${key}}`,
       stack: (...items: Array<string | { text: string }>) => items.map((item) => (typeof item === "string" ? `[ ] ${item}` : `[x] ${item.text}`)).join("\n"),
@@ -249,7 +249,7 @@ describe("signing prefill", () => {
   it("Tecno's MUP names Tecno as the intermediary, with no other intermediary and no Italy4VAT or Se&Se ties", async () => {
     const { buildMup } = await import("../../scripts/signing-templates/mup-body.mjs");
     const html: string = buildMup({
-      CO: { name: "Tecno Advance MGA Broker Srl", rui: "B000746484", legal: "Via Po, 102 - 00198 Roma", office: "Via Michele Mercati, 18 - 00197 Roma", tel: "06.97638088", pec: "tecnoadvancemgabroker@legalmail.it", web: "www.tecnomga.com" },
+      CO: { name: "Tecno Advance MGA Broker Srl", rui: "B000746484", legal: "Viale Parioli, 74 - 00197 Roma", tel: "06.97638088", pec: "tecnoadvancemgabroker@legalmail.it", web: "www.tecnomga.com" },
       f: (label: string) => label, row: (...cells: string[]) => cells.join(""), cb: (item: unknown) => (typeof item === "string" ? `[ ] ${item}` : `[x] ${(item as { text: string }).text}`), on: (text: string) => ({ on: true, text }),
       opts: () => "", sign: () => "", placeDate: "", inl: (key: string) => `{${key}}`,
       stack: (...items: Array<string | { text: string }>) => items.map((item) => (typeof item === "string" ? `[ ] ${item}` : `[x] ${item.text}`)).join("\n"),
@@ -258,6 +258,8 @@ describe("signing prefill", () => {
     for (const text of [
       "Sezione B – n. B000746484 del 29/02/2024",
       "Barbara Santoro – RUI n. B000614489",
+      "Sede legale e operativa",
+      "Titolare del trattamento è Tecno Advance MGA Broker Srl, con sede legale e operativa in Viale Parioli, 74 - 00197 Roma",
       "L’intermediario di cui alla lettera A opera in proprio: non intervengono collaboratori né altri intermediari",
       "in qualità di broker iscritto nella Sezione B del RUI",
       "conferisce a Tecno Advance MGA Broker Srl (di seguito “l’intermediario”) l’incarico di prestare consulenza",
@@ -269,7 +271,7 @@ describe("signing prefill", () => {
       "[ ] può percepire ulteriori compensi",
       "[x] Rappresentante fiscale in Italia",
     ]) expect(html, text).toContain(text);
-    for (const text of ["Italy4VAT", "italy4vat", "Se&amp;Se", "Servix", "a titolo gratuito", "broker di riferimento", "ViesItaly", "non percepisce né commissioni incluse nel premio"]) expect(html, text).not.toContain(text);
+    for (const text of ["Italy4VAT", "italy4vat", "Se&amp;Se", "Servix", "a titolo gratuito", "broker di riferimento", "ViesItaly", "non percepisce né commissioni incluse nel premio", "Sede operativa"]) expect(html, text).not.toContain(text);
   });
 
   for (const document of ["mup", "mup-tecno"] as const) {

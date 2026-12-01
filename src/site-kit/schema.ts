@@ -15,7 +15,6 @@ export interface CompanyData {
   /** Partita IVA, senza prefisso del paese. */
   vat: string;
   legalSeat: PostalSeat;
-  office: PostalSeat;
   phoneE164: string;
   email: string;
 }
@@ -55,7 +54,6 @@ export const organizationSchema = ({ company, origin, logo, languages }: Organiz
   vatID: `IT${company.vat}`,
   identifier: { "@type": "PropertyValue", propertyID: "RUI", name: "Registro Unico degli Intermediari assicurativi (IVASS), sezione B", value: company.rui },
   address: address(company.legalSeat),
-  location: { "@type": "Place", name: "Sede operativa", address: address(company.office) },
   areaServed: { "@type": "Country", name: "Italy" },
   contactPoint: [{ "@type": "ContactPoint", contactType: "customer service", email: company.email, telephone: company.phoneE164, availableLanguage: languages }],
 });

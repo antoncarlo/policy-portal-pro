@@ -16,7 +16,7 @@ export const legalIt = (measurement: boolean): CorpLegal => ({
       {
         title: "Chi tratta i tuoi dati",
         paragraphs: [
-          "Il titolare del trattamento è Tecno Advance MGA Broker Srl, con sede legale in Via Po, 102 - 00198 Roma, P.IVA 17460381001, intermediario assicurativo iscritto al Registro Unico degli Intermediari con il n. B000746484.",
+          "Il titolare del trattamento è Tecno Advance MGA Broker Srl, con sede legale e operativa in Viale Parioli, 74 - 00197 Roma, P.IVA 17460381001, intermediario assicurativo iscritto al Registro Unico degli Intermediari con il n. B000746484.",
           "Per qualsiasi domanda sui tuoi dati puoi scrivere al responsabile della protezione dei dati (DPO), info@tecnomga.com, o alla sede legale.",
           "Questa informativa riguarda il sito tecnomga.com e il suo modulo di richiesta preventivo. Per i rapporti contrattuali vale l'{notice}.",
         ],
