@@ -69,9 +69,6 @@ export const Footer = ({ page, content }: PageProps) => {
               <li>
                 {footer.legalSeat}: {seat(COMPANY.legalSeat)}
               </li>
-              <li>
-                {footer.office}: {seat(COMPANY.office)}
-              </li>
             </ul>
           </address>
         </div>

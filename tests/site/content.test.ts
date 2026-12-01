@@ -127,7 +127,7 @@ describe("public site: the home page", () => {
   it("shows who the intermediary is and how to reach it, in the HTML itself", () => {
     for (const lang of LANGS) {
       const html = home(lang);
-      for (const fact of [COMPANY.name, COMPANY.rui, COMPANY.vat, COMPANY.pec, COMPANY.email, COMPANY.phone, COMPANY.legalSeat.street, COMPANY.office.street]) {
+      for (const fact of [COMPANY.name, COMPANY.rui, COMPANY.vat, COMPANY.pec, COMPANY.email, COMPANY.phone, COMPANY.legalSeat.street]) {
         expect(html, `${lang}: ${fact}`).toContain(fact);
       }
       expect(html).toContain(`href="mailto:${COMPANY.email}"`);

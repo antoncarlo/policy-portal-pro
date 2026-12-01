@@ -33,7 +33,6 @@ export const organizationSchema = (env: SiteEnv): object => ({
   // Iscrizione al Registro Unico degli Intermediari assicurativi, verificabile sul sito dell'IVASS.
   identifier: { "@type": "PropertyValue", propertyID: "RUI", name: "Registro Unico degli Intermediari assicurativi (IVASS), sezione B", value: COMPANY.rui },
   address: address(COMPANY.legalSeat),
-  location: { "@type": "Place", name: "Sede operativa", address: address(COMPANY.office) },
   areaServed: { "@type": "Country", name: "Italy" },
   contactPoint: [{ "@type": "ContactPoint", contactType: "sales", email: COMPANY.email, telephone: COMPANY.phoneE164, availableLanguage: ["it", "en", "zh"] }],
 });

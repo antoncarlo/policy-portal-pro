@@ -24,8 +24,8 @@ const CO = {
   web: "www.tecnomga.com",
   rui: "B000746484",
   vat: "17460381001",
-  legal: "Via Po, 102 - 00198 Roma",
-  office: "Via Michele Mercati, 18 - 00197 Roma",
+  // Unica sede, legale e operativa (decisione del titolare, 1/12/2026).
+  legal: "Viale Parioli, 74 - 00197 Roma",
   tel: "06.97638088",
   pec: "tecnoadvancemgabroker@legalmail.it",
   // Responsabile della protezione dei dati (DPO), nominato dal Titolare ai sensi dell'art. 37 GDPR.
@@ -103,7 +103,7 @@ const header = `<div style="width:100%;padding:0 16mm;display:flex;align-items:c
 
 const footer = (title) => `<div style="width:100%;padding:0 16mm;font-family:Helvetica,Arial,sans-serif;font-size:6.8pt;color:#4b5563;border-top:1px solid #b8c1d3;padding-top:4px;line-height:1.35">
   <div style="display:flex;justify-content:space-between"><span><b>${CO.name}</b> · Iscr. IVASS (RUI) n. ${CO.rui} · P.IVA ${CO.vat} · ${CO.web}</span><span>${title} · pag. <span class="pageNumber"></span>/<span class="totalPages"></span></span></div>
-  <div>Sede legale: ${CO.legal} · Sede operativa: ${CO.office} · Tel. ${CO.tel} · PEC: ${CO.pec}</div></div>`;
+  <div>Sede legale e operativa: ${CO.legal} · Tel. ${CO.tel} · PEC: ${CO.pec}</div></div>`;
 
 /**
  * I campi con chiave sono link verso un indirizzo finto: Chromium li scrive come annotazioni con il loro

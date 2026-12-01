@@ -25,14 +25,14 @@ const COMPANY = {
   name: "Tecno Advance MGA Broker Srl",
   ivass: "B000746484",
   vat: "17460381001",
+  // Unica sede, legale e operativa (1/12/2026).
   legal: "Viale Parioli, 74 - 00197 Roma",
-  ops: "Via Michele Mercati, 18 - 00197 Roma",
 };
 
 const LABELS = {
-  it: { legal: "Sede legale", ops: "Sede operativa", ivass: "Iscr. IVASS n.", vat: "P.IVA", email: "Email", pec: "Pec", date: "Ottobre 2026" },
-  en: { legal: "Registered office", ops: "Operating office", ivass: "IVASS reg. no.", vat: "VAT no.", email: "Email", pec: "PEC", date: "October 2026" },
-  zh: { legal: "注册地址", ops: "运营地址", ivass: "IVASS 注册号", vat: "增值税号", email: "邮箱", pec: "PEC", date: "2026 年 10 月" },
+  it: { legal: "Sede legale e operativa", ivass: "Iscr. IVASS n.", vat: "P.IVA", email: "Email", pec: "Pec", date: "Ottobre 2026" },
+  en: { legal: "Registered and operating office", ivass: "IVASS reg. no.", vat: "VAT no.", email: "Email", pec: "PEC", date: "October 2026" },
+  zh: { legal: "注册及办公地址", ivass: "IVASS 注册号", vat: "增值税号", email: "邮箱", pec: "PEC", date: "2026 年 10 月" },
 };
 
 const verifyLink = `<strong>${VERIFY_LINK}</strong>`;
@@ -67,7 +67,6 @@ const renderBlock = (block, lang) => {
         <strong>${COMPANY.name}</strong><br>
         ${labels.ivass} ${COMPANY.ivass} · ${labels.vat} ${COMPANY.vat}<br>
         ${labels.legal}: ${COMPANY.legal}<br>
-        ${labels.ops}: ${COMPANY.ops}<br>
         ${labels.email}: <a href="mailto:${CONTACT_EMAIL}">${CONTACT_EMAIL}</a> · ${labels.pec}: ${PEC}
       </div>`;
     case "table": {
@@ -194,7 +193,7 @@ const footerTemplate = `<div style="width:100%; padding:0 18mm; font-family: Ari
   <div style="border-top:1px solid #d0d5dd; padding-top:5px; display:flex; justify-content:space-between; align-items:flex-start; gap:12px;">
     <div style="line-height:1.55;">
       <strong style="color:${NAVY};">${COMPANY.name}</strong> · Iscr. IVASS n. ${COMPANY.ivass} · P.Iva ${COMPANY.vat}<br>
-      Sede Legale: ${COMPANY.legal} · Sede Operativa: ${COMPANY.ops}<br>
+      Sede legale e operativa: ${COMPANY.legal}<br>
       Pec: ${PEC} · ${CONTACT_EMAIL}
     </div>
     <div style="white-space:nowrap; font-size:7.5px;"><span class="pageNumber"></span> / <span class="totalPages"></span></div>

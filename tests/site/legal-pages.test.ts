@@ -122,7 +122,7 @@ describe("visit statistics with Vercel Web Analytics", () => {
       for (const id of ["privacy", "cookie"] as const) expect(main(page(id, lang)), `${lang} ${id}`).toContain(`<time dateTime="${LEGAL_UPDATED}">`);
       expect(main(page("home", lang)), lang).toContain(`<time dateTime="${CONTENT_UPDATED}">`);
     }
-    expect(LEGAL_UPDATED).toBe("2026-11-17");
+    expect(LEGAL_UPDATED).toBe("2026-12-01");
   });
 });
 

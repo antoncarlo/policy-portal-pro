@@ -18,7 +18,7 @@ export const CORP: SiteDefinition<CorpLang> = {
 };
 
 /** Data dell'ultima verifica dei contenuti sulle fonti (AAAA-MM-GG): e' la data mostrata e quella della sitemap. */
-export const CORP_CONTENT_UPDATED = "2026-11-17";
+export const CORP_CONTENT_UPDATED = "2026-12-01";
 const DATE_LOCALE: Record<CorpLang, string> = { it: "it-IT", en: "en-GB" };
 export const formatDate = (lang: CorpLang, iso: string): string =>
   new Intl.DateTimeFormat(DATE_LOCALE[lang], { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
@@ -67,8 +67,8 @@ export const COMPANY = {
   shortName: "Tecno MGA",
   rui: "B000746484",
   vat: "17460381001",
-  legalSeat: { street: "Via Po, 102", postalCode: "00198", city: "Roma", region: "RM", country: "IT" },
-  office: { street: "Via Michele Mercati, 18", postalCode: "00197", city: "Roma", region: "RM", country: "IT" },
+  /** Unica sede, legale e operativa (decisione del titolare, 1/12/2026). */
+  legalSeat: { street: "Viale Parioli, 74", postalCode: "00197", city: "Roma", region: "RM", country: "IT" },
   phone: "06.97638088",
   phoneE164: "+390697638088",
   pec: "tecnoadvancemgabroker@legalmail.it",

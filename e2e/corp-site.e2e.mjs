@@ -36,7 +36,7 @@ for (const [path, lang] of [["/", "it"], ["/en/", "en"], ["/privacy/", "it"], ["
   check(`${path} senza JS: risponde 200 come HTML`, response.status() === 200 && /text\/html/.test(response.headers()["content-type"] ?? ""), String(response.status()));
   check(`${path} senza JS: lingua ${lang} e un solo H1 visibile`, (await page.getAttribute("html", "lang")) === lang && (await page.locator("h1").count()) === 1 && (await page.locator("h1").isVisible()));
   const footer = await page.locator("footer").innerText();
-  check(`${path} senza JS: nel pie' di pagina RUI, sede legale e reclami`, /B000746484/.test(footer) && /Via Po, 102/.test(footer) && /info@tecnomga\.com/.test(footer), footer.slice(0, 200));
+  check(`${path} senza JS: nel pie' di pagina RUI, sede legale e reclami`, /B000746484/.test(footer) && /Viale Parioli, 74/.test(footer) && /info@tecnomga\.com/.test(footer), footer.slice(0, 200));
   check(`${path} senza JS: la pagina dice ai motori di non indicizzare l'indirizzo di prova`, (await page.locator('meta[name="robots"]').getAttribute("content")) === "noindex, nofollow");
   await ctx.close();
 }

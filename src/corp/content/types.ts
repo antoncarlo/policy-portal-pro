@@ -48,7 +48,6 @@ export interface CorpContent {
     contacts: string;
     pec: string;
     legalSeat: string;
-    office: string;
     /** «Iscritta alla sezione B del RUI con il numero». */
     rui: string;
     vat: string;

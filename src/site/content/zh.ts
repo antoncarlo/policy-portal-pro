@@ -281,8 +281,7 @@ export const zh: SiteContent = {
       email: "电子邮箱",
       phone: "电话",
       pec: "认证电子邮箱（PEC）",
-      legalSeat: "注册地址",
-      office: "办公地址",
+      legalSeat: "注册及办公地址",
     },
   },
   blog: {
@@ -322,7 +321,7 @@ export const zh: SiteContent = {
         {
           title: "谁处理您的数据",
           paragraphs: [
-            "数据控制者为 Tecno Advance MGA Broker Srl，注册地址：Via Po, 102 - 00198 Roma（意大利），增值税号 17460381001，是登记于意大利保险中介统一登记册的保险中介，编号 B000746484。",
+            "数据控制者为 Tecno Advance MGA Broker Srl，注册及办公地址：Viale Parioli, 74 - 00197 Roma（意大利），增值税号 17460381001，是登记于意大利保险中介统一登记册的保险中介，编号 B000746484。",
             "有关您数据的任何问题，可以写信给数据保护官（DPO）info@tecnomga.com，或寄信至注册地址。",
             "本政策适用于 portale.tecnomga.com 网站的公开部分及其联系表单。合同关系和客户登录区域适用{notice}。",
           ],

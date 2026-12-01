@@ -37,7 +37,7 @@ const header = `<div style="width:100%;padding:0 16mm;display:flex;align-items:c
 
 const footer = `<div style="width:100%;padding:0 16mm;font-family:Helvetica,Arial,sans-serif;font-size:6.8pt;color:#4b5563;border-top:1px solid #b8c1d3;padding-top:4px;line-height:1.35">
   <div style="display:flex;justify-content:space-between"><span><b>${CO.name}</b> · Iscr. IVASS (RUI) n. ${CO.rui} · P.IVA ${CO.vat} · ${CO.web}</span><span>${NOTICE_VERSION} · pag. <span class="pageNumber"></span>/<span class="totalPages"></span></span></div>
-  <div>Sede legale: ${CO.legal} · Sede operativa: ${CO.office} · Tel. ${CO.tel} · ${CO.email} · PEC: ${CO.pec}</div></div>`;
+  <div>Sede legale e operativa: ${CO.seat} · Tel. ${CO.tel} · ${CO.email} · PEC: ${CO.pec}</div></div>`;
 
 const html = `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${NOTICE_TITLE}</title><style>${CSS}</style></head><body>${noticeHtml()}</body></html>`;
 
