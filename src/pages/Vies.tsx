@@ -76,6 +76,7 @@ import {
   type ViesDocumentType,
 } from "@/lib/viesDocumentTypes";
 import { MAX_ZIP_NAME_LENGTH, isPracticeZipName, isValidZipName, otherPracticesInZip, planZipBundle, practiceZipKeys, zipKeyOf } from "@/lib/viesZipKeys";
+import { composeCompanyAddress, getCellByAliases, headerNames, normalizeHeader, normalizeText, readCompanyAddress } from "@/lib/viesExcelFields";
 import {
   agentMediaType,
   callViesDocumentAgent,
@@ -273,14 +274,6 @@ const documentRequirements: DocumentRequirement[] = VIES_REQUIRED_DOCUMENT_TYPES
 // A Hong Kong company's certificates count for the Chinese business licence and credit report.
 const documentMatchesRequirement = (document: ZipDocument, requirement: DocumentRequirement) =>
   typesSatisfying(requirement.id).some((id) => document.documentType === id || document.extraDocumentTypes.includes(id));
-
-const normalizeText = (value: unknown) =>
-  String(value ?? "")
-    .normalize("NFD")
-    .replace(/[\u0300-\u036f]/g, "")
-    .replace(/\s+/g, " ")
-    .trim()
-    .toLowerCase();
 
 const VIES_STORAGE_BUCKET = "vies-batch-files";
 const VIES_PRACTICE_DOCUMENT_PATH_PREFIX = `${VIES_STORAGE_BUCKET}://`;
@@ -733,41 +726,7 @@ const buildStableZipStorageName = (fileName: string, occurrence = 1) => {
   return `${safeBaseName}${duplicateSuffix}${safeExtension}`;
 };
 
-// Column header as the parser compares it: "P.IVA *" or "ZIP (1-20):" read as "p.iva" and "zip".
-const normalizeHeader = (value: unknown) =>
-  normalizeText(value)
-    .replace(/\([^)]*\)/g, " ")
-    .replace(/[*:]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-
-// The template's headers carry the column name in Italian, English and Chinese, one
-// per line ("Ragione Sociale\nCompany name\n公司名称"): every line names the column.
-const headerNames = (value: unknown) => {
-  const names = String(value ?? "")
-    .split(/\r?\n/)
-    .map(normalizeHeader)
-    .filter(Boolean);
-  return names.length ? names : [normalizeHeader(value)];
-};
-
 const isKnownHeader = (value: unknown) => headerNames(value).some((name) => KNOWN_COLUMN_HEADERS.has(name));
-
-// An exact header match wins over a partial one, so "cod" or "indirizzo" never
-// resolve to a longer header such as "codice fiscale cn" by accident.
-const getCellByAliases = (row: Record<string, string>, aliases: string[], { exactOnly = false } = {}) => {
-  const entries = Object.entries(row).map(([header, value]) => [headerNames(header), value] as const);
-  for (const alias of aliases) {
-    const exact = entries.find(([names]) => names.includes(alias));
-    if (exact) return exact[1];
-  }
-  if (exactOnly) return "";
-  for (const alias of aliases) {
-    const partial = entries.find(([names]) => names.some((name) => name.includes(alias)));
-    if (partial) return partial[1];
-  }
-  return "";
-};
 
 const beneficiaryNameHeaders = ["beneficiario", "denominazione beneficiario", "nome beneficiario", "beneficiary", "受益人"];
 const fiscalRepresentativeNameHeaders = [
@@ -777,27 +736,6 @@ const fiscalRepresentativeNameHeaders = [
   "fiscal representative",
   "税务代表",
 ];
-
-// Address of the company, column by column as the template asks for it.
-const readCompanyAddress = (raw: Record<string, string>) => {
-  const cell = (aliases: string[]) => getCellByAliases(raw, aliases, { exactOnly: true }).trim();
-  return {
-    via: cell(["indirizzo", "via", "indirizzo via piazza"]),
-    civico: cell(["numero civico", "civico", "n. civico"]),
-    cap: cell(["cap"]),
-    citta: cell(["citta"]),
-    provincia: cell(["provincia"]),
-    nazione: cell(["nazione", "paese"]),
-  };
-};
-
-/** One line for the places that need a single address: "Via Roma 12, 00100 Milano (MI), Italia". */
-const composeCompanyAddress = ({ via, civico, cap, citta, provincia, nazione }: ReturnType<typeof readCompanyAddress>) => {
-  if (!civico && !cap && !citta && !provincia && !nazione) return "";
-  const line = [via, civico].filter(Boolean).join(" ");
-  const place = [cap, citta].filter(Boolean).join(" ") + (provincia ? ` (${provincia})` : "");
-  return [line, place.trim(), nazione].filter(Boolean).join(", ");
-};
 
 // Column names the parser knows. The header row is the row that contains the
 // most of them, so title rows, a logo or notes above the table are skipped.
