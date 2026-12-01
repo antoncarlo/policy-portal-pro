@@ -8,9 +8,18 @@
 import { PDFDocument, StandardFonts, rgb, type PDFFont } from "pdf-lib";
 import { extractNotesSections } from "./practiceSummary";
 import { isValidChineseId } from "./viesCodes";
-import { VIES_CONSULTING_FEE, VIES_INSURER, VIES_INTERMEDIARY_COMMISSION_PERCENTAGE, VIES_SIGNING_PLACE } from "./viesTerms";
+import {
+  VIES_CONSULTING_FEE,
+  VIES_INSURER,
+  VIES_INTERMEDIARY_COMMISSION_PERCENTAGE,
+  VIES_ITALY4VAT_REPRESENTATIVE_TAX_CODE,
+  VIES_SIGNING_PLACE,
+  VIES_TECNO_COMMISSION_PERCENTAGE,
+  VIES_TECNO_CONSULTING_FEE,
+} from "./viesTerms";
 
-export type PrefillDocument = "mup";
+/** "mup": MUP di Italy4VAT (lotti SE&SE); "mup-tecno": MUP in cui distribuisce direttamente Tecno (tutti gli altri). */
+export type PrefillDocument = "mup" | "mup-tecno";
 export type PrefillValues = Record<string, string>;
 
 /** Dati della pratica che servono a compilare i modelli. */
@@ -87,9 +96,35 @@ export function readChineseId(value: string): { valid: boolean; birth: string; s
   return { valid: true, birth: real ? isoToItalian(year, month, day) : "", sex: Number(code[16]) % 2 === 1 ? "M" : "F" };
 }
 
+const representativeTaxCode = (notes: string | null | undefined) => {
+  const fields = (extractNotesSections(notes).specificFields ?? {}) as Record<string, unknown>;
+  return text(fields.vies_codice_fiscale_rappresentante).replace(/\s+/g, "").toUpperCase().replace(/^IT/, "");
+};
+
+/** Quale MUP compilare per la pratica: quello di Italy4VAT solo per i lotti del rappresentante SE&SE. */
+export const mupDocumentFor = (practice: Pick<PrefillPractice, "notes">): PrefillDocument =>
+  representativeTaxCode(practice.notes) === VIES_ITALY4VAT_REPRESENTATIVE_TAX_CODE ? "mup" : "mup-tecno";
+
+/**
+ * La citta' dall'indirizzo del rappresentante fiscale, scritto come nella visura ("MILANO (MI) VIA MONTE ROSA 91 CAP
+ * 20149") o come nel foglio ("VIA CASSIA 1081, 00189 Roma (RM), Italia"): la parola o le parole prima della sigla della
+ * provincia, senza il CAP. Vuota se non si legge.
+ */
+export function signingPlaceFrom(address: string): string {
+  const match = /^(.*?)\(\s*[A-Z]{2}\s*\)/.exec(address ?? "");
+  if (!match) return "";
+  const city = (match[1].split(",").pop() ?? "").replace(/\d+/g, " ").replace(/\s+/g, " ").trim();
+  return city.toLowerCase().replace(/(^|[\s'-])(\p{L})/gu, (_, sep: string, letter: string) => sep + letter.toUpperCase());
+}
+
 /** I valori da scrivere nei modelli, per chiave di campo (vedi fields.json). */
 export function buildPrefillValues(practice: PrefillPractice, aml: AmlData = {}): PrefillValues {
   const fields = (extractNotesSections(practice.notes).specificFields ?? {}) as Record<string, unknown>;
+  // Compensi e luogo di firma del MUP della pratica: Italy4VAT (lotti SE&SE) oppure Tecno.
+  const tecno = mupDocumentFor(practice) === "mup-tecno";
+  const fee = tecno ? VIES_TECNO_CONSULTING_FEE : VIES_CONSULTING_FEE;
+  const commissionPercentage = tecno ? VIES_TECNO_COMMISSION_PERCENTAGE : VIES_INTERMEDIARY_COMMISSION_PERCENTAGE;
+  const place = tecno ? signingPlaceFrom(text(fields.vies_domicilio_fiscale)) : VIES_SIGNING_PLACE;
   const uscc = text(fields.vies_uscc);
   const vat = text(practice.owner_tax_code);
   const taxCode = text(fields.vies_codice_fiscale_contraente);
@@ -108,12 +143,13 @@ export function buildPrefillValues(practice: PrefillPractice, aml: AmlData = {})
     dichiarante: text(fields.vies_amministratore_rappresentante) || representative,
     pratica: [practice.practice_number, draft ? `bozza ${draft}` : "", realPolicy ? `polizza ${realPolicy}` : ""].filter(Boolean).join(" · "),
     premio: money(practice.premium_gross),
-    onorario: amount(VIES_CONSULTING_FEE),
-    commissione: amount(((practice.premium_gross ?? 0) * VIES_INTERMEDIARY_COMMISSION_PERCENTAGE) / 100),
-    commissione_pct: String(VIES_INTERMEDIARY_COMMISSION_PERCENTAGE).replace(".", ","),
-    totale: money(practice.premium_gross) ? amount(Number(practice.premium_gross) + VIES_CONSULTING_FEE) : "",
+    onorario: amount(fee),
+    // Senza premio una commissione in percentuale non si conosce: si scrive solo quando e' zero per definizione.
+    commissione: money(practice.premium_gross) || commissionPercentage === 0 ? amount(((practice.premium_gross ?? 0) * commissionPercentage) / 100) : "",
+    commissione_pct: String(commissionPercentage).replace(".", ","),
+    totale: money(practice.premium_gross) ? amount(Number(practice.premium_gross) + fee) : "",
     compagnia: VIES_INSURER,
-    luogo: VIES_SIGNING_PLACE,
+    luogo: place,
     data: isoDateToItalian(practice.policy_start_date),
     contraente: text(practice.client_name),
     cf: [taxCode ? `C.F. ${taxCode}` : "", vat && vat !== taxCode ? `P.IVA ${vat}` : "", uscc ? `USCC ${uscc}` : ""].filter(Boolean).join(" · "),

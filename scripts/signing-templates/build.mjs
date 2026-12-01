@@ -4,8 +4,7 @@
 //
 //   node scripts/signing-templates/build.mjs [cartella-di-uscita]     (predefinita: public/modelli-firma)
 //
-// I testi stanno in questo file: si modificano qui e si rigenerano i PDF. I file prodotti si caricano in
-// Impostazioni > Documenti da firmare (nome: mup.pdf).
+// I testi stanno in mup-body.mjs (due versioni, vedi `docs` qui sotto): si modificano li' e si rigenerano i PDF.
 // Richiede Chromium di Playwright.
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, join, resolve } from "node:path";
@@ -84,11 +83,17 @@ const placeDate = row(f("Luogo", "", "luogo"), f("Data", "", "data"));
 const inl = (key, width) =>
   `<a class="k" href="${KEY_URL}${key}" style="display:inline-block;width:${width};border-bottom:1px solid #1f2733;min-height:13px;vertical-align:bottom;text-decoration:none">&nbsp;</a>`;
 
-const mup = buildMup({ CO, f, row, cb, on, opts, stack, sign, placeDate, inl });
+const helpers = { CO, f, row, cb, on, opts, stack, sign, placeDate, inl };
 
 // ---------------------------------------------------------------------------------------------------
-// Un solo documento da firmare: il MUP unico (con incarico, raccomandazione, consegna, privacy e antiriciclaggio).
-const docs = [{ file: "mup.pdf", title: "MUP unico", body: mup }];
+// Un solo documento da firmare, il MUP unico (con incarico, raccomandazione, consegna, privacy e antiriciclaggio), in due
+// versioni: mup.pdf, con Italy4VAT come intermediario che entra in contatto con il contraente (lotti del rappresentante
+// SE&SE), e mup-tecno.pdf, in cui distribuisce direttamente Tecno Advance MGA Broker (tutti gli altri rappresentanti).
+// Il portale sceglie la versione dal rappresentante della pratica (src/lib/signingPrefill.ts, mupDocumentFor).
+const docs = [
+  { file: "mup.pdf", title: "MUP unico", body: buildMup({ ...helpers, channel: "italy4vat" }) },
+  { file: "mup-tecno.pdf", title: "MUP unico", body: buildMup({ ...helpers, channel: "tecno" }) },
+];
 
 const page = (title, body) => `<!doctype html><html lang="it"><head><meta charset="utf-8"><title>${title} · ${CO.name}</title><style>${CSS}</style></head><body>${body}</body></html>`;
 
