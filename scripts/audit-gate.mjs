@@ -4,6 +4,10 @@ import { execFileSync } from 'node:child_process';
 
 const ALLOWED = new Map([
   ['GHSA-vfj7-8cjw-p6xm', 'braces via tailwindcss 3 (build-time glob expansion; fixed only by Tailwind 4)'],
+  // cross-spawn arriva solo da strumenti della build (eslint; tailwindcss > sucrase > glob > foreground-child): non gira
+  // nel portale ne' nelle API. La vulnerabilita' riguarda i file batch su Windows; build e CI girano su Linux. Le versioni
+  // corrette (7.1.x) sono uscite il 28-29/11/2026: si aggiornera' quando saranno collaudate (1/12/2026).
+  ['GHSA-ghv9-86vm-4v8m', 'cross-spawn via eslint e tailwindcss (solo build, solo Windows)'],
 ]);
 
 let raw;
