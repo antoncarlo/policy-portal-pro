@@ -54,7 +54,9 @@ async function open({ language = "it", failMerge = false, clients = fresh() } = 
     }
     if (table === "practices") {
       const inClients = params.find(([k, v]) => k === "client_id" && v.startsWith("in.("));
-      if (inClients) { const ids = inClients[1].slice(4, -1).split(","); return reply(PRACTICES.filter((row) => ids.includes(row.client_id))); }
+      // Il conteggio arriva dopo l'apertura del dialogo, come quando la rete e' lenta: il dialogo non deve mostrare
+      // numeri finti ne' lasciar unire prima di averlo.
+      if (inClients) { const ids = inClients[1].slice(4, -1).split(","); await new Promise((resolve) => setTimeout(resolve, 1500)); return reply(PRACTICES.filter((row) => ids.includes(row.client_id))); }
       return reply([]);
     }
     return reply([]);
@@ -85,6 +87,9 @@ async function open({ language = "it", failMerge = false, clients = fresh() } = 
   check("1 rubrica con doppioni: pulsante con il numero dei gruppi", (await page.getByTestId("duplicates-button").innerText()).includes("Possibili doppioni (1)"));
   await page.getByTestId("duplicates-button").click();
   await page.waitForSelector("[data-testid=duplicate-group]");
+  const counting = (await page.getByTestId("duplicate-group").innerText()).replace(/\s+/g, " ");
+  check("1 finche' il conteggio non arriva: nessun «0 pratiche» e «Unisci» disattivato", /conteggio pratiche/i.test(counting) && !/0 pratiche/.test(counting) && (await page.getByTestId("merge-group").isDisabled()), counting);
+  await page.waitForSelector("[data-testid=duplicate-group][data-counted=true]", { timeout: 10000 });
   const group = (await page.getByTestId("duplicate-group").innerText()).replace(/\s+/g, " ");
   check("1 gruppo: i tre clienti con la stessa email (maiuscole e spazi ignorati), non Anna", /Stessa email/i.test(group) && (await page.getByTestId("duplicate-name").count()) === 3 && !/Anna/.test(group), group);
   check("1 per ogni cliente il numero di pratiche", /2 pratiche/.test(group) && /1 pratica/.test(group), group);
