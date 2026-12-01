@@ -2,7 +2,7 @@ import { supabase } from "@/integrations/supabase/client";
 import type { SigningSlotId } from "@/lib/signingDocuments";
 import { loadAmlData } from "@/lib/amlExtractionRun";
 import { fetchDraftNumbers } from "@/lib/lotStatement";
-import { buildPrefillValues, fillSigningDocument, type AmlData, type PrefillDocument, type PrefillPractice } from "@/lib/signingPrefill";
+import { buildPrefillValues, fillSigningDocument, mupDocumentFor, type AmlData, type PrefillDocument, type PrefillPractice } from "@/lib/signingPrefill";
 
 /** Dati della pratica (e quelli letti dai suoi documenti) con cui si compilano i modelli. */
 export interface PrefillInput {
@@ -42,9 +42,13 @@ const DOCUMENT_OF_SLOT: Partial<Record<SigningSlotId, PrefillDocument>> = {
   mup: "mup",
 };
 
-/** Il documento da firmare compilato per una pratica; senza dati (`input` assente) il modello in bianco. */
+/**
+ * Il documento da firmare compilato per una pratica; senza dati (`input` assente) il modello in bianco. Il MUP e' quello
+ * del rappresentante della pratica: Italy4VAT per i lotti SE&SE, Tecno per tutti gli altri (mupDocumentFor).
+ */
 export async function generateSigningDocument(slot: SigningSlotId, input?: PrefillInput | null): Promise<Blob> {
-  const document = DOCUMENT_OF_SLOT[slot];
-  if (!document) throw new Error(`no built-in template for ${slot}`);
+  const base = DOCUMENT_OF_SLOT[slot];
+  if (!base) throw new Error(`no built-in template for ${slot}`);
+  const document = base === "mup" && input ? mupDocumentFor(input.practice) : base;
   return fillSigningDocument(document, input ? buildPrefillValues(input.practice, input.aml) : {});
 }

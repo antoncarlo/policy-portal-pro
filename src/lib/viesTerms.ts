@@ -27,6 +27,15 @@ export const VIES_CONSULTING_FEE = 0;
 export const VIES_INTERMEDIARY_COMMISSION_PERCENTAGE = 0;
 /** Luogo di firma dei documenti: la sede del rappresentante fiscale che firma con procura e dell'intermediario (Roma). */
 export const VIES_SIGNING_PLACE = "Roma";
+/**
+ * Il MUP di Italy4VAT (le costanti qui sopra) vale per i lotti del rappresentante fiscale SE&SE Auditors & Chartered
+ * Accountants S.p.A. STP, collegato a Italy4VAT (Sezione III del MUP). Tutti gli altri rappresentanti hanno il MUP in
+ * cui distribuisce direttamente Tecno Advance MGA Broker, senza altri intermediari (deciso dal titolare l'1/12/2026).
+ */
+export const VIES_ITALY4VAT_REPRESENTATIVE_TAX_CODE = "13489331002";
+/** Compensi di Tecno Advance MGA Broker nel suo MUP: onorario di consulenza € 300 e commissione del 6% del premio (30/11/2026). */
+export const VIES_TECNO_CONSULTING_FEE = 300;
+export const VIES_TECNO_COMMISSION_PERCENTAGE = 6;
 export const VIES_MAX_PRACTICES_PER_SHEET = 20;
 
 /**
