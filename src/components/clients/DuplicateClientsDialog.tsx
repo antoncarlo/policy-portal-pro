@@ -34,10 +34,15 @@ export const DuplicateClientsDialog = ({ open, onOpenChange, groups, onMerged }:
   const { toast } = useToast();
   const [keep, setKeep] = useState<Record<number, string>>({});
   const [counts, setCounts] = useState<Map<string, number>>(new Map());
+  // I clienti di cui e' arrivato il conteggio delle pratiche: prima non si mostrano numeri e non si unisce, perche' il
+  // cliente da tenere proposto e' quello con piu' pratiche.
+  const [countedKey, setCountedKey] = useState<string | null>(null);
   const [pending, setPending] = useState<number | null>(null);
   const [busy, setBusy] = useState(false);
 
   const ids = useMemo(() => groups.flatMap((group) => group.clients.map((client) => client.id)), [groups]);
+  const idsKey = ids.join(",");
+  const counted = countedKey === idsKey;
 
   useEffect(() => {
     if (!open || ids.length === 0) return;
@@ -51,6 +56,7 @@ export const DuplicateClientsDialog = ({ open, onOpenChange, groups, onMerged }:
         const next = new Map<string, number>();
         for (const row of data ?? []) if (row.client_id) next.set(row.client_id, (next.get(row.client_id) ?? 0) + 1);
         setCounts(next);
+        setCountedKey(ids.join(","));
         // The default keeper: the one with most practices, the oldest on a tie.
         setKeep((current) => {
           const chosen = { ...current };
@@ -101,7 +107,7 @@ export const DuplicateClientsDialog = ({ open, onOpenChange, groups, onMerged }:
           ) : (
             <div className="space-y-4">
               {groups.map((group, index) => (
-                <section key={group.clients.map((client) => client.id).join("-")} className="rounded-md border border-border p-3" data-testid="duplicate-group">
+                <section key={group.clients.map((client) => client.id).join("-")} className="rounded-md border border-border p-3" data-testid="duplicate-group" data-counted={counted}>
                   <p className="mb-2 text-xs font-medium uppercase tracking-wide text-muted-foreground">{group.reasons.map((reason) => m.reason[reason]).join(" · ")}</p>
                   <RadioGroup value={keep[index] ?? group.clients[0].id} onValueChange={(value) => setKeep((current) => ({ ...current, [index]: value }))}>
                     {group.clients.map((client) => (
@@ -113,7 +119,7 @@ export const DuplicateClientsDialog = ({ open, onOpenChange, groups, onMerged }:
                             {[client.email, client.phone || client.mobile, client.tax_code, client.vat_number].filter(Boolean).join(" · ") || "—"}
                           </span>
                           <span className="block text-xs text-muted-foreground">
-                            {m.practices(counts.get(client.id) ?? 0)} · {m.created(formatDate(client.created_at))}
+                            {counted ? m.practices(counts.get(client.id) ?? 0) : m.counting} · {m.created(formatDate(client.created_at))}
                             {keep[index] === client.id ? ` · ${m.keep}` : ""}
                           </span>
                         </Label>
@@ -121,7 +127,7 @@ export const DuplicateClientsDialog = ({ open, onOpenChange, groups, onMerged }:
                     ))}
                   </RadioGroup>
                   <div className="mt-2 flex justify-end">
-                    <Button size="sm" onClick={() => setPending(index)} data-testid="merge-group">
+                    <Button size="sm" onClick={() => setPending(index)} disabled={!counted} data-testid="merge-group">
                       {m.merge(group.clients.length)}
                     </Button>
                   </div>
